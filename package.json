@@ -1,0 +1,30 @@
+{
+  "name": "@magalu/mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server para APIs do Magalu Marketplace",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "magalu-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "magalu",
+    "marketplace",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

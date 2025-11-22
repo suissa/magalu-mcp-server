@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "discovered": [
+    {
+      "from": "src/index.ts:80",
+      "symbol": "skuId",
+      "primitive": "string",
+      "brand": "magalu.sku.id",
+      "file": "src/domains/magalu/sku/id.ts",
+      "validations": ["regex ^[A-Za-z0-9-_]+$", "não vazio"],
+      "ops": ["of", "un", "make"],
+      "confidence": 0.9
+    },
+    {
+      "from": "src/index.ts:140",
+      "symbol": "orderId",
+      "primitive": "string",
+      "brand": "magalu.order.id",
+      "file": "src/domains/magalu/order/id.ts",
+      "validations": ["regex ^[A-Za-z0-9-]+$", "não vazio"],
+      "ops": ["of", "un", "make"],
+      "confidence": 0.88
+    },
+    {
+      "from": "src/index.ts:185",
+      "symbol": "ticketId",
+      "primitive": "string",
+      "brand": "magalu.ticket.id",
+      "file": "src/domains/magalu/ticket/id.ts",
+      "validations": ["string não vazio"],
+      "ops": ["of", "un", "make"],
+      "confidence": 0.82
+    },
+    {
+      "from": "src/index.ts:214",
+      "symbol": "questionId",
+      "primitive": "string",
+      "brand": "magalu.question.id",
+      "file": "src/domains/magalu/question/id.ts",
+      "validations": ["string não vazio"],
+      "ops": ["of", "un", "make"],
+      "confidence": 0.82
+    },
+    {
+      "from": "src/index.ts:240",
+      "symbol": "conversationId",
+      "primitive": "string",
+      "brand": "magalu.conversation.id",
+      "file": "src/domains/magalu/conversation/id.ts",
+      "validations": ["string não vazio"],
+      "ops": ["of", "un", "make"],
+      "confidence": 0.81
+    },
+    {
+      "from": "src/index.ts:60",
+      "symbol": "page",
+      "primitive": "number",
+      "brand": "magalu.pagination.page",
+      "file": "src/domains/magalu/pagination/page.ts",
+      "validations": ["inteiro", ">= 1"],
+      "ops": ["of", "un", "next", "make"],
+      "confidence": 0.85
+    },
+    {
+      "from": "src/index.ts:62",
+      "symbol": "limit",
+      "primitive": "number",
+      "brand": "magalu.pagination.limit",
+      "file": "src/domains/magalu/pagination/limit.ts",
+      "validations": ["inteiro", "1..200"],
+      "ops": ["of", "un", "clamp", "make"],
+      "confidence": 0.84
+    },
+    {
+      "from": "src/index.ts:225",
+      "symbol": "message",
+      "primitive": "string",
+      "brand": "magalu.message.body",
+      "file": "src/domains/magalu/message/body.ts",
+      "validations": ["trim", "1..2000 chars"],
+      "ops": ["of", "un", "make"],
+      "confidence": 0.83
+    }
+  ],
+  "unmapped_candidates": [
+    "magalu.order.status",
+    "magalu.ticket.status",
+    "magalu.delivery.trackingCode"
+  ],
+  "suggest_new_top5": [
+    {
+      "brand": "magalu.order.status",
+      "why": "Status string repetido em pedidos; merece enum validado"
+    },
+    {
+      "brand": "magalu.ticket.status",
+      "why": "Estados de SAC críticos para fluxo; padronizar evita erro humano"
+    },
+    {
+      "brand": "magalu.delivery.trackingCode",
+      "why": "Tracking alfanumérico usado em múltiplos pontos"
+    },
+    {
+      "brand": "magalu.customer.email",
+      "why": "Campos de email aparecem em pedidos e tickets; aplicar regex"
+    },
+    {
+      "brand": "magalu.order.totalAmount.brl",
+      "why": "Valores monetários precisam controle de faixa/moeda"
+    }
+  ]
+}
+

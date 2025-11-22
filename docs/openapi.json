@@ -1,0 +1,727 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Magalu MCP Server Bridge",
+    "version": "1.0.0",
+    "description": "Especificação OpenAPI resumida utilizada pelo MCP Server para orquestrar chamadas às APIs oficiais do Magalu Marketplace."
+  },
+  "servers": [
+    {
+      "url": "https://sandbox.api.magalu.com",
+      "description": "Ambiente Sandbox"
+    },
+    {
+      "url": "https://api.magalu.com",
+      "description": "Ambiente Produção"
+    }
+  ],
+  "tags": [
+    { "name": "Produtos" },
+    { "name": "Pedidos" },
+    { "name": "SAC" },
+    { "name": "Perguntas" },
+    { "name": "Chat" }
+  ],
+  "paths": {
+    "/v1/portfolio/skus": {
+      "get": {
+        "tags": ["Produtos"],
+        "summary": "Listar SKUs",
+        "operationId": "listSkus",
+        "parameters": [
+          { "$ref": "#/components/parameters/PageParam" },
+          { "$ref": "#/components/parameters/LimitParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista paginada de SKUs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/SKU" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      },
+      "post": {
+        "tags": ["Produtos"],
+        "summary": "Criar SKU",
+        "operationId": "createSku",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SKU" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "SKU criado" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/portfolio/skus/{skuId}": {
+      "get": {
+        "tags": ["Produtos"],
+        "summary": "Detalhar SKU",
+        "operationId": "getSku",
+        "parameters": [
+          { "$ref": "#/components/parameters/SkuIdParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dados do SKU",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SKU" }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      },
+      "put": {
+        "tags": ["Produtos"],
+        "summary": "Atualizar SKU",
+        "operationId": "updateSku",
+        "parameters": [
+          { "$ref": "#/components/parameters/SkuIdParam" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SKU" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "SKU atualizado" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/portfolio/skus/{skuId}/prices": {
+      "get": {
+        "tags": ["Produtos"],
+        "summary": "Consultar preço",
+        "operationId": "getSkuPrice",
+        "parameters": [
+          { "$ref": "#/components/parameters/SkuIdParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preço atual",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Price" }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      },
+      "put": {
+        "tags": ["Produtos"],
+        "summary": "Atualizar preço",
+        "operationId": "updateSkuPrice",
+        "parameters": [
+          { "$ref": "#/components/parameters/SkuIdParam" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Price" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Preço atualizado" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/portfolio/skus/{skuId}/stocks": {
+      "get": {
+        "tags": ["Produtos"],
+        "summary": "Consultar estoque",
+        "operationId": "getSkuStock",
+        "parameters": [
+          { "$ref": "#/components/parameters/SkuIdParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estoque atual",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Stock" }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      },
+      "put": {
+        "tags": ["Produtos"],
+        "summary": "Atualizar estoque",
+        "operationId": "updateSkuStock",
+        "parameters": [
+          { "$ref": "#/components/parameters/SkuIdParam" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Stock" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Estoque atualizado" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/orders": {
+      "get": {
+        "tags": ["Pedidos"],
+        "summary": "Listar pedidos",
+        "operationId": "listOrders",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          { "$ref": "#/components/parameters/PageParam" },
+          { "$ref": "#/components/parameters/LimitParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedidos paginados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Order" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/orders/{orderId}": {
+      "get": {
+        "tags": ["Pedidos"],
+        "summary": "Detalhar pedido",
+        "operationId": "getOrder",
+        "parameters": [
+          { "$ref": "#/components/parameters/OrderIdParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido completo",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Order" }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/orders/{orderId}/delivery": {
+      "get": {
+        "tags": ["Pedidos"],
+        "summary": "Status de entrega",
+        "operationId": "getOrderDelivery",
+        "parameters": [
+          { "$ref": "#/components/parameters/OrderIdParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dados de entrega",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Delivery" }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      },
+      "put": {
+        "tags": ["Pedidos"],
+        "summary": "Atualizar entrega",
+        "operationId": "updateOrderDelivery",
+        "parameters": [
+          { "$ref": "#/components/parameters/OrderIdParam" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Delivery" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Entrega atualizada" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/orders/{orderId}/invoice": {
+      "get": {
+        "tags": ["Pedidos"],
+        "summary": "Consultar nota fiscal",
+        "operationId": "getOrderInvoice",
+        "parameters": [
+          { "$ref": "#/components/parameters/OrderIdParam" }
+        ],
+        "responses": {
+          "200": { "description": "Nota fiscal" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/sac/tickets": {
+      "get": {
+        "tags": ["SAC"],
+        "summary": "Listar tickets",
+        "operationId": "listTickets",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          { "$ref": "#/components/parameters/PageParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tickets paginados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Ticket" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/sac/tickets/{ticketId}": {
+      "get": {
+        "tags": ["SAC"],
+        "summary": "Detalhar ticket",
+        "operationId": "getTicket",
+        "parameters": [
+          { "$ref": "#/components/parameters/TicketIdParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ticket detalhado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Ticket" }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      },
+      "put": {
+        "tags": ["SAC"],
+        "summary": "Atualizar ticket",
+        "operationId": "updateTicket",
+        "parameters": [
+          { "$ref": "#/components/parameters/TicketIdParam" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Ticket atualizado" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/questions": {
+      "get": {
+        "tags": ["Perguntas"],
+        "summary": "Listar perguntas",
+        "operationId": "listQuestions",
+        "parameters": [
+          {
+            "name": "skuId",
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Perguntas filtradas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Question" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/questions/{questionId}": {
+      "get": {
+        "tags": ["Perguntas"],
+        "summary": "Detalhar pergunta",
+        "operationId": "getQuestion",
+        "parameters": [
+          { "$ref": "#/components/parameters/QuestionIdParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pergunta detalhada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Question" }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/questions/{questionId}/answer": {
+      "post": {
+        "tags": ["Perguntas"],
+        "summary": "Responder pergunta",
+        "operationId": "answerQuestion",
+        "parameters": [
+          { "$ref": "#/components/parameters/QuestionIdParam" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "answer": { "type": "string", "minLength": 1, "maxLength": 2000 }
+                },
+                "required": ["answer"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Resposta enviada" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/conversations": {
+      "get": {
+        "tags": ["Chat"],
+        "summary": "Listar conversas",
+        "operationId": "listConversations",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Conversas filtradas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Conversation" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/conversations/{conversationId}": {
+      "get": {
+        "tags": ["Chat"],
+        "summary": "Detalhar conversa",
+        "operationId": "getConversation",
+        "parameters": [
+          { "$ref": "#/components/parameters/ConversationIdParam" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Conversa completa",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Conversation" }
+              }
+            }
+          }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    },
+    "/v1/conversations/{conversationId}/messages": {
+      "post": {
+        "tags": ["Chat"],
+        "summary": "Enviar mensagem",
+        "operationId": "sendMessage",
+        "parameters": [
+          { "$ref": "#/components/parameters/ConversationIdParam" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
+                },
+                "required": ["text"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Mensagem registrada" }
+        },
+        "security": [{ "BearerAuth": [] }]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "parameters": {
+      "PageParam": {
+        "name": "page",
+        "in": "query",
+        "schema": { "type": "integer", "minimum": 1 },
+        "description": "Página iniciando em 1"
+      },
+      "LimitParam": {
+        "name": "limit",
+        "in": "query",
+        "schema": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "description": "Total de itens por página"
+      },
+      "SkuIdParam": {
+        "name": "skuId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" }
+      },
+      "OrderIdParam": {
+        "name": "orderId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" }
+      },
+      "TicketIdParam": {
+        "name": "ticketId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" }
+      },
+      "QuestionIdParam": {
+        "name": "questionId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" }
+      },
+      "ConversationIdParam": {
+        "name": "conversationId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" }
+      }
+    },
+    "schemas": {
+      "SKU": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "brand": { "type": "string" },
+          "category": { "type": "string" },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "number" },
+                { "type": "boolean" }
+              ]
+            }
+          }
+        },
+        "required": ["id", "title"]
+      },
+      "Price": {
+        "type": "object",
+        "properties": {
+          "skuId": { "type": "string" },
+          "listPrice": { "type": "number", "minimum": 0 },
+          "salePrice": { "type": "number", "minimum": 0 },
+          "currency": { "type": "string", "example": "BRL" }
+        },
+        "required": ["skuId", "listPrice", "salePrice", "currency"]
+      },
+      "Stock": {
+        "type": "object",
+        "properties": {
+          "skuId": { "type": "string" },
+          "quantity": { "type": "integer", "minimum": 0 },
+          "available": { "type": "integer", "minimum": 0 }
+        },
+        "required": ["skuId", "quantity", "available"]
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/OrderItem" }
+          },
+          "customer": { "$ref": "#/components/schemas/Customer" },
+          "delivery": { "$ref": "#/components/schemas/Delivery" },
+          "totalAmount": { "type": "number", "minimum": 0 }
+        }
+      },
+      "OrderItem": {
+        "type": "object",
+        "properties": {
+          "skuId": { "type": "string" },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "price": { "type": "number", "minimum": 0 },
+          "title": { "type": "string" }
+        }
+      },
+      "Customer": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "phone": { "type": "string" }
+        }
+      },
+      "Delivery": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "type": "string" },
+          "trackingCode": { "type": "string" },
+          "estimatedDeliveryDate": { "type": "string", "format": "date" }
+        }
+      },
+      "Ticket": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "orderId": { "type": "string" },
+          "type": { "type": "string" },
+          "status": { "type": "string" },
+          "description": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Question": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "skuId": { "type": "string" },
+          "text": { "type": "string" },
+          "answer": { "type": "string" },
+          "status": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Conversation": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "orderId": { "type": "string" },
+          "status": { "type": "string" },
+          "messages": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Message" }
+          },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "sender": { "type": "string", "enum": ["customer", "seller"] },
+          "text": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}
+
